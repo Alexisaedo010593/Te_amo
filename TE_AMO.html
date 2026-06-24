@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#050816,#0d1b3d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+h1{
+    margin-top:20px;
+    font-size:2.5rem;
+    text-shadow:0 0 10px pink;
+    animation:latido 1.5s infinite;
+}
+
+p{
+    margin-top:10px;
+    font-size:1.1rem;
+    text-align:center;
+    max-width:300px;
+}
+
+.flor{
+    position:relative;
+    width:180px;
+    height:180px;
+    animation:aparecer 3s ease-out forwards;
+}
+
+.petalo{
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:#ff4d88;
+    border-radius:50%;
+    box-shadow:0 0 15px #ff80aa;
+}
+
+.petalo:nth-child(1){top:0;left:50px;}
+.petalo:nth-child(2){top:50px;left:0;}
+.petalo:nth-child(3){top:50px;left:100px;}
+.petalo:nth-child(4){top:100px;left:50px;}
+
+.centro{
+    position:absolute;
+    width:70px;
+    height:70px;
+    background:gold;
+    border-radius:50%;
+    top:55px;
+    left:55px;
+    box-shadow:0 0 20px gold;
+}
+
+.tallo{
+    position:absolute;
+    width:10px;
+    height:180px;
+    background:#3cb371;
+    top:150px;
+    left:85px;
+}
+
+@keyframes aparecer{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes latido{
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+.estrella{
+    position:absolute;
+    color:white;
+    animation:brillar 3s infinite;
+}
+
+@keyframes brillar{
+    50%{
+        opacity:0.2;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flor">
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="centro"></div>
+    <div class="tallo"></div>
+</div>
+
+<h1>Te Amo ❤️</h1>
+<p>
+Gracias por estar en mi vida.<br>
+Cada día contigo es especial. 🌹
+</p>
+
+<script>
+for(let i=0;i<50;i++){
+    let estrella=document.createElement("div");
+    estrella.innerHTML="✦";
+    estrella.classList.add("estrella");
+    estrella.style.left=Math.random()*100+"vw";
+    estrella.style.top=Math.random()*100+"vh";
+    estrella.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(estrella);
+}
+</script>
+
+</body>
+</html>
